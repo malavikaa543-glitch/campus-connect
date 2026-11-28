@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details – CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" ng-controller="NavController">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span>Campus<span class="brand-accent">Connect</span></span>
+            </a>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" ng-click="toggleMenu()">
+                <i class="fa-solid" ng-class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+            <ul class="nav-links" ng-class="{'open': mobileMenuOpen}">
+                <li><a href="index.html" ng-class="{'active': isActive('index.html')}">Home</a></li>
+                <li><a href="events.html" ng-class="{'active': isActive('events.html')}">Events</a></li>
+                <li><a href="gallery.html" ng-class="{'active': isActive('gallery.html')}">Gallery</a></li>
+                <li><a href="schedule.html" ng-class="{'active': isActive('schedule.html')}">Schedule</a></li>
+                <li><a href="dashboard.html" ng-class="{'active': isActive('dashboard.html')}">Dashboard</a></li>
+                <li><a href="register.html" class="nav-cta"><i class="fa-solid fa-ticket"></i> Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" ng-controller="EventDetailsController">
+        <div class="container">
+            <div style="margin-bottom: 1.5rem;">
+                <a href="events.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to All Events</a>
+            </div>
+
+            <div class="state-box" ng-if="loading">
+                <div class="spinner"></div>
+                <p>Loading event details from XML...</p>
+            </div>
+
+            <div class="alert alert-danger" ng-if="!loading && error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>{{error}}</div>
+            </div>
+
+            <div class="details-card" ng-if="!loading && !error && event">
+                <div class="details-hero">
+                    <div class="details-image">
+                        <img ng-src="{{event.image}}" alt="{{event.name}}">
+                    </div>
+                    <div class="details-content">
+                        <div class="details-badges">
+                            <span class="pill-tag"><i class="fa-solid fa-tag"></i> {{event.category}}</span>
+                            <span class="pill-tag" ng-class="event.canRegister ? 'badge-open' : 'badge-closed'">
+                                <i class="fa-solid" ng-class="event.canRegister ? 'fa-circle-check' : 'fa-ban'"></i>
+                                Registration {{event.registrationStatus}}
+                            </span>
+                            <span class="pill-tag" style="background: #f1f5f9; color: #334155;">ID: {{event.id}}</span>
+                        </div>
+
+                        <h1>{{event.name}}</h1>
+                        <p style="color: var(--text-muted); line-height: 1.7;">{{event.description}}</p>
+
+                        <div class="details-meta-grid">
+                            <div class="meta-item">
+                                <label><i class="fa-regular fa-calendar"></i> Date</label>
+                                <span>{{formatDate(event.date)}}</span>
+                            </div>
+                            <div class="meta-item">
+                                <label><i class="fa-regular fa-clock"></i> Time</label>
+                                <span>{{event.time}}</span>
+                            </div>
+                            <div class="meta-item">
+                                <label><i class="fa-solid fa-location-dot"></i> Venue</label>
+                                <span>{{event.venue}}</span>
+                            </div>
+                            <div class="meta-item">
+                                <label><i class="fa-solid fa-users-gear"></i> Organizer</label>
+                                <span>{{event.organizer}}</span>
+                            </div>
+                            <div class="meta-item" style="grid-column: 1 / -1;">
+                                <label><i class="fa-solid fa-user-check"></i> Eligibility</label>
+                                <span>{{event.eligibility}} (Capacity: {{event.seats}} seats)</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning" ng-if="!event.canRegister" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <div>
+                                <strong>Registration Closed:</strong> This event has already taken place or registrations are closed. Past events cannot be registered.
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                            <a ng-href="register.html?eventId={{event.id}}" class="btn btn-primary" ng-if="event.canRegister">
+                                <i class="fa-solid fa-ticket"></i> Register for This Event
+                            </a>
+                            <button type="button" class="btn btn-primary" disabled ng-if="!event.canRegister">
+                                <i class="fa-solid fa-lock"></i> Registration Unavailable (Past Event)
+                            </button>
+                            <a href="schedule.html" class="btn btn-outline">
+                                <i class="fa-regular fa-calendar-days"></i> View Full Schedule
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Events -->
+            <section style="margin-top: 3rem;" ng-if="!loading && !error && relatedEvents.length > 0">
+                <h2 class="section-title" style="margin-bottom: 1.25rem;">More in {{event.category}}</h2>
+                <div class="events-grid">
+                    <article class="event-card" ng-repeat="rel in relatedEvents">
+                        <div class="event-thumb">
+                            <img ng-src="{{rel.image}}" alt="{{rel.name}}">
+                            <span class="event-cat-badge">{{rel.category}}</span>
+                            <span class="event-status-badge" ng-class="rel.canRegister ? 'badge-open' : 'badge-closed'">
+                                {{rel.registrationStatus}}
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <h3 class="event-title">{{rel.name}}</h3>
+                            <div class="event-meta">
+                                <div><i class="fa-regular fa-calendar"></i> {{formatDate(rel.date)}}</div>
+                                <div><i class="fa-solid fa-location-dot"></i> {{rel.venue}}</div>
+                            </div>
+                            <div class="event-actions">
+                                <a ng-href="event-details.html?id={{rel.id}}" class="btn btn-outline btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand" style="color: #fff; margin-bottom: 0.75rem;">
+                        <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Campus<span style="color: #a78bfa;">Connect</span></span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 360px;">
+                        Your unified university event portal for discovering campus fests, technical hackathons, workshops, sports, and managing student registrations.
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="schedule.html">Event Schedule</a></li>
+                        <li><a href="register.html">Student Registration</a></li>
+                        <li><a href="dashboard.html">Student Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact &amp; Support</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-building-columns"></i> Student Activity Center, Block B</li>
+                        <li><i class="fa-solid fa-envelope"></i> events@campusconnect.edu</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 80 4123 9000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CampusConnect – College Campus Event Management Portal.</span>
+                <span>Built with HTML5, CSS3, DHTML, XML, DTD, AJAX &amp; AngularJS 1.x</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="js/ajax.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/controllers.js"></script>
+</body>
+</html>

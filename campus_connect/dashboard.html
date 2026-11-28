@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard – CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" ng-controller="NavController">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span>Campus<span class="brand-accent">Connect</span></span>
+            </a>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" ng-click="toggleMenu()">
+                <i class="fa-solid" ng-class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+            <ul class="nav-links" ng-class="{'open': mobileMenuOpen}">
+                <li><a href="index.html" ng-class="{'active': isActive('index.html')}">Home</a></li>
+                <li><a href="events.html" ng-class="{'active': isActive('events.html')}">Events</a></li>
+                <li><a href="gallery.html" ng-class="{'active': isActive('gallery.html')}">Gallery</a></li>
+                <li><a href="schedule.html" ng-class="{'active': isActive('schedule.html')}">Schedule</a></li>
+                <li><a href="dashboard.html" ng-class="{'active': isActive('dashboard.html')}">Dashboard</a></li>
+                <li><a href="register.html" class="nav-cta"><i class="fa-solid fa-ticket"></i> Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Student Registration Dashboard</h1>
+            <p>Track your event passes, view registration statuses, and search records by Register Number or category.</p>
+        </div>
+    </header>
+
+    <main class="section" ng-controller="DashboardController">
+        <div class="container">
+            <!-- Summary Statistics -->
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div>
+                        <div class="stat-value">{{events.length}}</div>
+                        <div class="stat-label">Total Available Events</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-ticket"></i></div>
+                    <div>
+                        <div class="stat-value">{{registrations.length}}</div>
+                        <div class="stat-label">Total Registrations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div>
+                        <div class="stat-value">{{getUpcomingCount()}}</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <div class="stat-value">{{getConfirmedCount()}}</div>
+                        <div class="stat-label">Confirmed Passes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="filter-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" ng-model="regNumberSearch" placeholder="Search by Register Number (e.g. 24CS001), Reg ID, Student, or Event...">
+                </div>
+
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill"
+                            ng-repeat="cat in categories"
+                            ng-class="{'active': selectedCategory === cat}"
+                            ng-click="setCategory(cat)">
+                        {{cat}}
+                    </button>
+                </div>
+
+                <a href="register.html" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> New Registration
+                </a>
+            </div>
+
+            <div class="alert alert-danger" ng-if="!loading && error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>{{error}}</div>
+            </div>
+
+            <!-- Registrations Table -->
+            <div class="table-responsive" ng-if="filteredRegs.length > 0 || registrations.length > 0">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Student</th>
+                            <th>Register No.</th>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="reg in filteredRegs = (registrations | filter:dashboardFilter)">
+                            <td><span class="reg-id-chip">{{reg.registrationId}}</span></td>
+                            <td>
+                                <div style="font-weight: 700;">{{reg.studentName}}</div>
+                                <div style="font-size: 0.78rem; color: var(--text-light);">{{reg.department}} • {{reg.yearOfStudy}}</div>
+                            </td>
+                            <td><strong>{{reg.registerNumber}}</strong></td>
+                            <td>
+                                <a ng-href="event-details.html?id={{reg.eventId}}" style="font-weight: 600; color: var(--primary);">
+                                    {{reg.eventName}}
+                                </a>
+                            </td>
+                            <td><span class="pill-tag">{{reg.eventCategory}}</span></td>
+                            <td>{{formatDate(reg.registrationDate)}}</td>
+                            <td>
+                                <span class="status-pill" ng-class="reg.status === 'Confirmed' ? 'badge-confirmed' : 'badge-pending'">
+                                    <i class="fa-solid" ng-class="reg.status === 'Confirmed' ? 'fa-check' : 'fa-clock'"></i>
+                                    {{reg.status}}
+                                </span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: #fecaca;"
+                                        ng-click="cancelRegistration(reg.registrationId)">
+                                    Cancel
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="state-box" ng-if="filteredRegs.length === 0" style="margin-top: 1rem;">
+                <i class="fa-solid fa-magnifying-glass" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 0.65rem;"></i>
+                <h3>No matching registration records</h3>
+                <p style="margin: 0.35rem 0 1rem;">Try searching with a different Register Number or register for an upcoming event.</p>
+                <a href="register.html" class="btn btn-primary btn-sm">Register Now</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand" style="color: #fff; margin-bottom: 0.75rem;">
+                        <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Campus<span style="color: #a78bfa;">Connect</span></span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 360px;">
+                        Your unified university event portal for discovering campus fests, technical hackathons, workshops, sports, and managing student registrations.
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="schedule.html">Event Schedule</a></li>
+                        <li><a href="register.html">Student Registration</a></li>
+                        <li><a href="dashboard.html">Student Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact &amp; Support</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-building-columns"></i> Student Activity Center, Block B</li>
+                        <li><i class="fa-solid fa-envelope"></i> events@campusconnect.edu</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 80 4123 9000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CampusConnect – College Campus Event Management Portal.</span>
+                <span>Built with HTML5, CSS3, DHTML, XML, DTD, AJAX &amp; AngularJS 1.x</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="js/ajax.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/controllers.js"></script>
+</body>
+</html>

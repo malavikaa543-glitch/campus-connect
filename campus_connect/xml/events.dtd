@@ -1,0 +1,20 @@
+<!ELEMENT campus_events (event+)>
+<!ATTLIST campus_events
+    institution CDATA #REQUIRED
+    semester CDATA #REQUIRED>
+
+<!ELEMENT event (id, name, category, date, time, venue, description, organizer, image, eligibility, registration_status, seats, featured)>
+
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT time (#PCDATA)>
+<!ELEMENT venue (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT organizer (#PCDATA)>
+<!ELEMENT image (#PCDATA)>
+<!ELEMENT eligibility (#PCDATA)>
+<!ELEMENT registration_status (#PCDATA)>
+<!ELEMENT seats (#PCDATA)>
+<!ELEMENT featured (#PCDATA)>

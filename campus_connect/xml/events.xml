@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE campus_events SYSTEM "events.dtd">
+<campus_events institution="Aurora Institute of Technology" semester="Fall 2026 - Spring 2027">
+    <event>
+        <id>EVT-101</id>
+        <name>CodeSprint 24-Hour Hackathon</name>
+        <category>Technical</category>
+        <date>2026-12-12</date>
+        <time>09:00 AM - 09:00 AM (+1 Day)</time>
+        <venue>Innovation Center, Block A</venue>
+        <description>An intensive 24-hour coding marathon where student teams build innovative software solutions for smart campuses, sustainability, and healthcare. Mentors from leading tech firms will guide participants through ideation, prototyping, and final pitch.</description>
+        <organizer>Department of Computer Science &amp; ACM Student Chapter</organizer>
+        <image>images/hackathon.jpg</image>
+        <eligibility>All B.Tech / M.Tech / BCA / MCA Students (Teams of 2-4)</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>120</seats>
+        <featured>true</featured>
+    </event>
+    <event>
+        <id>EVT-102</id>
+        <name>Aurelia Cultural Fest 2026</name>
+        <category>Cultural</category>
+        <date>2026-12-18</date>
+        <time>05:30 PM - 10:00 PM</time>
+        <venue>Grand Open-Air Amphitheatre</venue>
+        <description>The flagship annual cultural extravaganza featuring classical and contemporary dance battles, live campus bands, fashion showcase, and theatrical performances under dazzling stage lights.</description>
+        <organizer>Student Cultural Council &amp; Fine Arts Club</organizer>
+        <image>images/cultural-fest.jpg</image>
+        <eligibility>Open to All Registered University Students</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>500</seats>
+        <featured>true</featured>
+    </event>
+    <event>
+        <id>EVT-103</id>
+        <name>Inter-Departmental Athletics &amp; Football Cup</name>
+        <category>Sports</category>
+        <date>2026-12-20</date>
+        <time>07:30 AM - 05:00 PM</time>
+        <venue>University Main Stadium &amp; Turf Ground</venue>
+        <description>Compete for the prestigious Chancellor's Trophy across track sprints, relay races, and 7-a-side knockout football matches between engineering and science departments.</description>
+        <organizer>Department of Physical Education &amp; Sports Board</organizer>
+        <image>images/sports-meet.svg</image>
+        <eligibility>All Full-Time Students with Valid Campus ID</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>200</seats>
+        <featured>true</featured>
+    </event>
+    <event>
+        <id>EVT-104</id>
+        <name>Hands-On Generative AI &amp; Cloud Workshop</name>
+        <category>Workshop</category>
+        <date>2026-12-15</date>
+        <time>10:00 AM - 04:00 PM</time>
+        <venue>AI Research Lab, 3rd Floor, Tech Tower</venue>
+        <description>A practical full-day bootcamp covering prompt engineering, retrieval-augmented generation (RAG), and deploying scalable AI microservices using modern cloud tools.</description>
+        <organizer>Google Developer Groups on Campus (GDG)</organizer>
+        <image>images/ai-workshop.jpg</image>
+        <eligibility>2nd, 3rd, and Final Year Engineering Students</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>80</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-105</id>
+        <name>Future of Quantum Computing Seminar</name>
+        <category>Seminar</category>
+        <date>2026-12-22</date>
+        <time>11:00 AM - 01:30 PM</time>
+        <venue>Sir C.V. Raman Auditorium</venue>
+        <description>Keynote lecture and interactive Q&amp;A with industry researchers exploring quantum algorithms, post-quantum cryptography, and career pathways in quantum hardware and software.</description>
+        <organizer>Department of Physics &amp; IEEE Student Branch</organizer>
+        <image>images/tech-seminar.jpg</image>
+        <eligibility>Open to All Undergraduate &amp; Postgraduate Students</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>300</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-106</id>
+        <name>RoboWars &amp; Autonomous Bot Expo</name>
+        <category>Technical</category>
+        <date>2027-01-08</date>
+        <time>09:30 AM - 05:30 PM</time>
+        <venue>Mechanical Engineering Arena, Block C</venue>
+        <description>Witness custom-built combat robots and autonomous line-following rovers compete in high-voltage arena challenges, judged on design, torque, and sensor precision.</description>
+        <organizer>Robotics &amp; Mechatronics Society</organizer>
+        <image>images/robotics-expo.jpg</image>
+        <eligibility>All Engineering &amp; Polytechnic Students</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>150</seats>
+        <featured>true</featured>
+    </event>
+    <event>
+        <id>EVT-107</id>
+        <name>UI/UX Design &amp; Prototyping Bootcamp</name>
+        <category>Workshop</category>
+        <date>2027-01-11</date>
+        <time>01:30 PM - 05:00 PM</time>
+        <venue>Design Studio 204, Architecture Wing</venue>
+        <description>Learn human-centered design principles, wireframing, accessibility contrast standards, and interactive component prototyping from senior product designers.</description>
+        <organizer>Campus Design Guild</organizer>
+        <image>images/ai-workshop.jpg</image>
+        <eligibility>Open to All Students Interested in Product Design</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>60</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-108</id>
+        <name>Acoustic Unplugged &amp; Battle of Bands</name>
+        <category>Cultural</category>
+        <date>2027-01-15</date>
+        <time>06:00 PM - 09:30 PM</time>
+        <venue>Student Activity Center Courtyard</venue>
+        <description>An evening of soulful indie acoustics, rock anthems, and vocal harmonies as student bands perform original compositions and classic covers.</description>
+        <organizer>Harmonics Music Club</organizer>
+        <image>images/cultural-fest.jpg</image>
+        <eligibility>All Students (Solo &amp; Band Entries Welcome)</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>250</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-109</id>
+        <name>Cybersecurity &amp; Ethical Hacking Conclave</name>
+        <category>Seminar</category>
+        <date>2027-01-19</date>
+        <time>10:30 AM - 03:00 PM</time>
+        <venue>Seminar Hall B, Academic Block 2</venue>
+        <description>Live demonstrations of web application security, network defense strategies, and Capture The Flag (CTF) readiness led by certified security analysts.</description>
+        <organizer>CyberSec Student Forum</organizer>
+        <image>images/tech-seminar.jpg</image>
+        <eligibility>CSE, IT, and ECE Students</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>180</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-110</id>
+        <name>Campus Badminton &amp; Table Tennis Open</name>
+        <category>Sports</category>
+        <date>2027-01-24</date>
+        <time>08:30 AM - 04:30 PM</time>
+        <venue>Indoor Sports Complex</venue>
+        <description>Singles and doubles knockout tournaments for badminton and table tennis with official referees, digital scoring, and medals for top finishers.</description>
+        <organizer>Indoor Athletics Association</organizer>
+        <image>images/sports-meet.svg</image>
+        <eligibility>All University Students &amp; Hostel Residents</eligibility>
+        <registration_status>Open</registration_status>
+        <seats>128</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-111</id>
+        <name>Autumn Tech Symposium 2026</name>
+        <category>Technical</category>
+        <date>2026-10-18</date>
+        <time>09:00 AM - 04:00 PM</time>
+        <venue>Main Convention Hall</venue>
+        <description>Annual student paper presentation and project showcase covering cloud-native architectures, IoT edge devices, and sustainable computing.</description>
+        <organizer>Research &amp; Innovation Cell</organizer>
+        <image>images/hackathon.jpg</image>
+        <eligibility>All Engineering Students</eligibility>
+        <registration_status>Closed</registration_status>
+        <seats>220</seats>
+        <featured>false</featured>
+    </event>
+    <event>
+        <id>EVT-112</id>
+        <name>Freshers Welcome &amp; Talent Night</name>
+        <category>Cultural</category>
+        <date>2026-09-25</date>
+        <time>05:00 PM - 09:00 PM</time>
+        <venue>Grand Open-Air Amphitheatre</venue>
+        <description>Celebratory welcome evening for the incoming batch of 2026 featuring ice-breaker games, cultural performances, and Mr. &amp; Ms. Freshers showcase.</description>
+        <organizer>Student Welfare Committee</organizer>
+        <image>images/cultural-fest.jpg</image>
+        <eligibility>First Year Undergraduate Students</eligibility>
+        <registration_status>Closed</registration_status>
+        <seats>400</seats>
+        <featured>false</featured>
+    </event>
+</campus_events>

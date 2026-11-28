@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events – CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" ng-controller="NavController">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span>Campus<span class="brand-accent">Connect</span></span>
+            </a>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" ng-click="toggleMenu()">
+                <i class="fa-solid" ng-class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+            <ul class="nav-links" ng-class="{'open': mobileMenuOpen}">
+                <li><a href="index.html" ng-class="{'active': isActive('index.html')}">Home</a></li>
+                <li><a href="events.html" ng-class="{'active': isActive('events.html')}">Events</a></li>
+                <li><a href="gallery.html" ng-class="{'active': isActive('gallery.html')}">Gallery</a></li>
+                <li><a href="schedule.html" ng-class="{'active': isActive('schedule.html')}">Schedule</a></li>
+                <li><a href="dashboard.html" ng-class="{'active': isActive('dashboard.html')}">Dashboard</a></li>
+                <li><a href="register.html" class="nav-cta"><i class="fa-solid fa-ticket"></i> Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Campus Events Directory</h1>
+            <p>Browse all technical, cultural, sports, workshop, and seminar events loaded live via AJAX from our XML catalog.</p>
+        </div>
+    </header>
+
+    <main class="section" ng-controller="EventsController">
+        <div class="container">
+            <!-- Search & Category Filter Panel -->
+            <div class="filter-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" ng-model="searchQuery" placeholder="Search events by name, venue, or organizer...">
+                </div>
+
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill"
+                            ng-repeat="cat in categories"
+                            ng-class="{'active': selectedCategory === cat}"
+                            ng-click="setCategory(cat)">
+                        {{cat}}
+                    </button>
+                </div>
+
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill" ng-class="{'active': statusFilter === 'All'}" ng-click="setStatusFilter('All')">All Status</button>
+                    <button type="button" class="filter-pill" ng-class="{'active': statusFilter === 'Open'}" ng-click="setStatusFilter('Open')">Open</button>
+                    <button type="button" class="filter-pill" ng-class="{'active': statusFilter === 'Closed'}" ng-click="setStatusFilter('Closed')">Closed / Past</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="state-box" ng-if="loading">
+                <div class="spinner"></div>
+                <p>Loading events from <code>xml/events.xml</code>...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="alert alert-danger" ng-if="!loading && error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><strong>Unable to load events:</strong> {{error}}</div>
+            </div>
+
+            <!-- Filtered Events Grid -->
+            <div class="events-grid" ng-if="!loading && !error">
+                <article class="event-card" ng-repeat="evt in filteredEvents = (events | filter:customEventFilter)">
+                    <div class="event-thumb">
+                        <img ng-src="{{evt.image}}" alt="{{evt.name}}">
+                        <span class="event-cat-badge">{{evt.category}}</span>
+                        <span class="event-status-badge" ng-class="evt.canRegister ? 'badge-open' : 'badge-closed'">
+                            {{evt.registrationStatus}}
+                        </span>
+                    </div>
+                    <div class="event-body">
+                        <h3 class="event-title">{{evt.name}}</h3>
+                        <div class="event-meta">
+                            <div><i class="fa-regular fa-calendar"></i> {{formatDate(evt.date)}}</div>
+                            <div><i class="fa-regular fa-clock"></i> {{evt.time}}</div>
+                            <div><i class="fa-solid fa-location-dot"></i> {{evt.venue}}</div>
+                        </div>
+                        <p class="event-desc">{{evt.description}}</p>
+                        <div class="event-actions">
+                            <a ng-href="event-details.html?id={{evt.id}}" class="btn btn-outline btn-sm">View Details</a>
+                            <a ng-href="register.html?eventId={{evt.id}}" class="btn btn-primary btn-sm" ng-if="evt.canRegister">Register Now</a>
+                            <button type="button" class="btn btn-outline btn-sm" disabled ng-if="!evt.canRegister">Closed</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Empty Search State -->
+            <div class="state-box" ng-if="!loading && !error && filteredEvents.length === 0" style="margin-top: 1rem;">
+                <i class="fa-regular fa-face-frown" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.75rem;"></i>
+                <h3>No matching events found</h3>
+                <p style="margin: 0.5rem 0 1rem;">Try clearing your search or selecting a different category.</p>
+                <button type="button" class="btn btn-primary btn-sm" ng-click="resetFilters()">Reset Filters</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand" style="color: #fff; margin-bottom: 0.75rem;">
+                        <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Campus<span style="color: #a78bfa;">Connect</span></span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 360px;">
+                        Your unified university event portal for discovering campus fests, technical hackathons, workshops, sports, and managing student registrations.
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="schedule.html">Event Schedule</a></li>
+                        <li><a href="register.html">Student Registration</a></li>
+                        <li><a href="dashboard.html">Student Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact &amp; Support</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-building-columns"></i> Student Activity Center, Block B</li>
+                        <li><i class="fa-solid fa-envelope"></i> events@campusconnect.edu</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 80 4123 9000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CampusConnect – College Campus Event Management Portal.</span>
+                <span>Built with HTML5, CSS3, DHTML, XML, DTD, AJAX &amp; AngularJS 1.x</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="js/ajax.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/controllers.js"></script>
+</body>
+</html>

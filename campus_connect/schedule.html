@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Schedule – CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" ng-controller="NavController">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span>Campus<span class="brand-accent">Connect</span></span>
+            </a>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" ng-click="toggleMenu()">
+                <i class="fa-solid" ng-class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+            <ul class="nav-links" ng-class="{'open': mobileMenuOpen}">
+                <li><a href="index.html" ng-class="{'active': isActive('index.html')}">Home</a></li>
+                <li><a href="events.html" ng-class="{'active': isActive('events.html')}">Events</a></li>
+                <li><a href="gallery.html" ng-class="{'active': isActive('gallery.html')}">Gallery</a></li>
+                <li><a href="schedule.html" ng-class="{'active': isActive('schedule.html')}">Schedule</a></li>
+                <li><a href="dashboard.html" ng-class="{'active': isActive('dashboard.html')}">Dashboard</a></li>
+                <li><a href="register.html" class="nav-cta"><i class="fa-solid fa-ticket"></i> Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Campus Event Schedule</h1>
+            <p>Plan your semester with a chronological timeline of upcoming campus events, timings, and venues.</p>
+        </div>
+    </header>
+
+    <main class="section" ng-controller="ScheduleController">
+        <div class="container">
+            <div class="filter-panel">
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill"
+                            ng-repeat="cat in categories"
+                            ng-class="{'active': selectedCategory === cat}"
+                            ng-click="setCategory(cat)">
+                        {{cat}}
+                    </button>
+                </div>
+
+                <label style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;">
+                    <input type="checkbox" ng-model="showPast">
+                    Include Past Events
+                </label>
+            </div>
+
+            <div class="state-box" ng-if="loading">
+                <div class="spinner"></div>
+                <p>Building chronological schedule from XML...</p>
+            </div>
+
+            <div class="alert alert-danger" ng-if="!loading && error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>{{error}}</div>
+            </div>
+
+            <div class="timeline" ng-if="!loading && !error">
+                <div class="timeline-item" ng-repeat="evt in visibleSchedule = (scheduleEvents | filter:scheduleFilter)">
+                    <div style="display: flex; align-items: center; gap: 1.25rem; flex: 1; min-width: 260px;">
+                        <div class="schedule-date-box">
+                            <div class="month">{{getMonthShort(evt.date)}}</div>
+                            <div class="day">{{getDay(evt.date)}}</div>
+                        </div>
+                        <div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.35rem;">
+                                <span class="pill-tag">{{evt.category}}</span>
+                                <span class="status-pill" ng-class="evt.canRegister ? 'badge-open' : 'badge-closed'">
+                                    {{evt.registrationStatus}}
+                                </span>
+                            </div>
+                            <h3 style="font-size: 1.12rem; font-weight: 700;">{{evt.name}}</h3>
+                            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                <i class="fa-regular fa-clock" style="color: var(--primary);"></i> {{evt.time}} &nbsp;|&nbsp;
+                                <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> {{evt.venue}}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                        <a ng-href="event-details.html?id={{evt.id}}" class="btn btn-outline btn-sm">Details</a>
+                        <a ng-href="register.html?eventId={{evt.id}}" class="btn btn-primary btn-sm" ng-if="evt.canRegister">Register</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="state-box" ng-if="!loading && !error && visibleSchedule.length === 0">
+                <p>No scheduled events match the selected filter.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand" style="color: #fff; margin-bottom: 0.75rem;">
+                        <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Campus<span style="color: #a78bfa;">Connect</span></span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 360px;">
+                        Your unified university event portal for discovering campus fests, technical hackathons, workshops, sports, and managing student registrations.
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="events.html">Explore Events</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="schedule.html">Event Schedule</a></li>
+                        <li><a href="register.html">Student Registration</a></li>
+                        <li><a href="dashboard.html">Student Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact &amp; Support</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-building-columns"></i> Student Activity Center, Block B</li>
+                        <li><i class="fa-solid fa-envelope"></i> events@campusconnect.edu</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 80 4123 9000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CampusConnect – College Campus Event Management Portal.</span>
+                <span>Built with HTML5, CSS3, DHTML, XML, DTD, AJAX &amp; AngularJS 1.x</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="js/ajax.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/controllers.js"></script>
+</body>
+</html>
